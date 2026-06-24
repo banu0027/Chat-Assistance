@@ -8,7 +8,6 @@ from app.schemas.chat import (
     ChatHistoryResponse
 )
 
-from app.services.gemini_service import generate_reply
 
 from app.utils.security import get_current_user
 from app.services.chat_service import save_chat, get_chat_history
@@ -27,7 +26,7 @@ def chat(
     current_user=Depends(get_current_user)
 ):
 
-    reply = generate_reply(request.message)
+    reply = "Backend working Succesfully"
 
     save_chat(
         db,

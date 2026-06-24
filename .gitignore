@@ -1,13 +1,5 @@
-venv/
 .env
-
+venv/
 __pycache__/
-*.pyc
-
-.vscode/
-
 uploads/
-chroma_db/
-
-*.db
-*.sqlite3
+*.pyc

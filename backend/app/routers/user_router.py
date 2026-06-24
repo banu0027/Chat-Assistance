@@ -1,15 +1,14 @@
-from fastapi import APIRouter
-from fastapi import Depends
-
+from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+
 from app.schemas.user import UserCreate
 from app.services.user_service import create_user
 
 from app.schemas.login import LoginRequest
-
 from app.services.user_service import login_user
+
 
 router = APIRouter(
     prefix="/users",
@@ -17,14 +16,16 @@ router = APIRouter(
 )
 
 
+# Register API
 @router.post("/register")
 def register(
     user: UserCreate,
     db: Session = Depends(get_db)
 ):
-
     return create_user(db, user)
 
+
+# Login API
 @router.post("/login")
 def login(
     request: LoginRequest,

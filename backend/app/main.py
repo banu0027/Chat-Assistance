@@ -8,7 +8,6 @@ from app.routers.chat_router import router as chat_router
 from app.routers.document_router import router as document_router
 
 from app.models.chat import ChatMessage
-from app.routers.youtube_router import router as youtube_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -19,7 +18,7 @@ app = FastAPI(
 
 app.include_router(user_router)
 app.include_router(chat_router)
-app.include_router(document_router)   # <-- ADD THIS LINE
+app.include_router(document_router)
 
 @app.get("/")
 def home():
